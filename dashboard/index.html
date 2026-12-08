@@ -14,8 +14,26 @@
   --border:#212a38; --border-2:#2c3748;
   --text:#e4e8ef; --muted:#8a95a8; --faint:#5c6779;
   --attacker:#f05252; --defender:#4c8dff; --ok:#2fbf8a; --warn:#f2a93b; --ids:#b57cf6;
+  --track:#253044; --code:#0b0f16; --codetx:#c3cbd8; --sel:#16233a; --chipon:#1b2536; --pbook:#cdd5e1; --logtx:#9aa5b8;
   color-scheme:dark;
 }
+:root[data-theme=light]{
+  --bg:#eef1f6; --shell:#ffffff; --surface:#ffffff; --surface-2:#f2f5fa; --hover:#e8edf5;
+  --border:#dce2ec; --border-2:#c6cfdd; --text:#18202c; --muted:#556178; --faint:#8793a8;
+  --attacker:#d93636; --defender:#2563d4; --ok:#14935f; --warn:#c27a0c; --ids:#8545d6;
+  --track:#d3dae6; --code:#f2f5fa; --codetx:#2a3446; --sel:#e6eefc; --chipon:#e6eefc; --pbook:#2a3446; --logtx:#3a465b;
+  color-scheme:light;
+}
+:root[data-theme=light] .badge.red{color:#b42525;border-color:#f0b4b4;background:#fdeaea}
+:root[data-theme=light] .badge.blue{color:#1d4fb0;border-color:#b6ccf3;background:#e8f0fd}
+:root[data-theme=light] .badge.green,:root[data-theme=light] .badge.live{color:#0e7a4e;border-color:#a9dcc4;background:#e4f6ee}
+:root[data-theme=light] .badge.amber{color:#8a5a06;border-color:#ecd29a;background:#fdf3dc}
+:root[data-theme=light] .badge.violet{color:#6a32b5;border-color:#d3bcf0;background:#f3eafc}
+:root[data-theme=light] .btn.danger{color:#b42525;border-color:#f0b4b4;background:#fdeaea}
+:root[data-theme=light] .btn.danger:hover{background:#fbdada}
+:root[data-theme=light] .modal{background:#1b223055}
+.themebtn{padding:5px 8px}.themebtn svg{width:16px;height:16px}
+.themebtn .sun{display:none}:root[data-theme=light] .themebtn .sun{display:block}:root[data-theme=light] .themebtn .moon{display:none}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:13.5px/1.5 Inter,"Segoe UI",system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -23,20 +41,20 @@ button,input,select,textarea{font:inherit;color:inherit}
 *{scrollbar-width:thin;scrollbar-color:#2c3748 transparent}
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:#253044;border-radius:10px;border:3px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb{background:var(--track);border-radius:10px;border:3px solid transparent;background-clip:content-box}
 ::-webkit-scrollbar-thumb:hover{background:#34425b;background-clip:content-box;border:3px solid transparent}
 .select{appearance:none;-webkit-appearance:none;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a95a8' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;
   border:1px solid var(--border-2);border-radius:6px;padding:5px 30px 5px 10px;font-size:12.5px;cursor:pointer;color:var(--text)}
-.select:hover{border-color:#3a4a63}.select:focus{outline:2px solid #2f66dd55;border-color:#2f66dd}
-.select option{background:#131924}
+.select:hover{border-color:var(--faint)}.select:focus{outline:2px solid #2f66dd55;border-color:#2f66dd}
+.select option{background:var(--surface);color:var(--text)}
 .switch{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
-.switch input{appearance:none;-webkit-appearance:none;width:28px;height:16px;border-radius:999px;background:#253044;position:relative;cursor:pointer;margin:0;transition:background .15s}
+.switch input{appearance:none;-webkit-appearance:none;width:28px;height:16px;border-radius:999px;background:var(--track);position:relative;cursor:pointer;margin:0;transition:background .15s}
 .switch input::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#8a95a8;transition:all .15s}
 .switch input:checked{background:#2357c9}.switch input:checked::after{left:14px;background:#fff}
 input[type=range]{appearance:none;-webkit-appearance:none;background:transparent;height:18px;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--defender) var(--p,0%),#253044 var(--p,0%))}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--defender) var(--p,0%),var(--track) var(--p,0%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;margin-top:-5px;border:3px solid var(--defender)}
-input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:#253044}
+input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:var(--track)}
 input[type=range]::-moz-range-progress{height:4px;border-radius:4px;background:var(--defender)}
 input[type=range]::-moz-range-thumb{width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid var(--defender)}
 .input{background:var(--surface-2);border:1px solid var(--border-2);border-radius:6px;padding:7px 10px;width:100%;color:var(--text)}
@@ -102,14 +120,14 @@ th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--fain
 td{padding:10px 14px;border-bottom:1px solid var(--border);white-space:nowrap}
 td.wrap{white-space:normal;min-width:220px;max-width:420px;color:var(--muted);font-size:12.5px}
 tbody tr:last-child td{border-bottom:0}
-tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}tr.sel td{background:#16233a}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}tr.sel td{background:var(--sel)}
 .empty{padding:36px;text-align:center;color:var(--muted)}
 .note{font-size:12px;color:var(--faint);padding:10px 16px;border-top:1px solid var(--border)}
 .steps{display:grid;grid-template-columns:repeat(4,1fr)}
 .step{padding:14px 16px;border-right:1px solid var(--border)}.step:last-child{border-right:0}
 .step .n{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em}.step b{display:block;margin:3px 0}.step p{margin:0;font-size:12.5px;color:var(--muted)}
 @media(max-width:1150px){.steps{grid-template-columns:1fr 1fr}}
-.pbook{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:#cdd5e1;max-height:300px;overflow:auto}.pbook li{margin-bottom:6px}
+.pbook{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--pbook);max-height:300px;overflow:auto}.pbook li{margin-bottom:6px}
 .outcome{display:grid;grid-template-columns:repeat(3,1fr)}
 .outcome>div{padding:12px 16px;border-right:1px solid var(--border);border-bottom:1px solid var(--border)}.outcome>div:nth-child(3n){border-right:0}
 .outcome .k{font-size:12px;color:var(--muted)}.outcome .v{font-size:16px;font-weight:600;margin-top:2px}
@@ -129,7 +147,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}tr.sel td{back
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--border-2);color:var(--muted);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;user-select:none}
 .chip .sw{width:8px;height:8px;border-radius:50%}
 .chip .c{color:var(--faint);font-size:11px}
-.chip.on{color:var(--text);border-color:#3a4a63;background:#1b2536}
+.chip.on{color:var(--text);border-color:var(--border-2);background:var(--chipon)}
 .chip.off{opacity:.45}
 .filters .switch{margin-left:auto}
 .log{flex:1;overflow:auto;padding:6px 0 10px}
@@ -137,7 +155,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}tr.sel td{back
 .tg::before{content:"";position:absolute;left:36px;top:0;bottom:0;width:1px;background:var(--border)}
 .tg .tl{position:absolute;left:14px;top:13px;font:500 11px "JetBrains Mono",monospace;color:var(--faint)}
 .tg.cur .tl{color:var(--text)}
-.tg.cur{background:linear-gradient(90deg,#16233a 0,transparent 70%)}
+.tg.cur{background:linear-gradient(90deg,var(--sel) 0,transparent 70%)}
 .tg.quiet{padding-top:2px;padding-bottom:2px}
 .divider{display:flex;align-items:center;gap:10px;margin:8px 16px 4px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ff9d9d}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:#5b2424}
@@ -151,7 +169,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hover)}tr.sel td{back
 .ev .ttl{font-size:13px}.ev .ttl b{font-weight:600}
 .ev .sub{font-size:12px;color:var(--muted);margin-top:1px;word-break:break-word}
 .ev .tag{margin-left:6px}
-.ev pre{margin:8px 0 2px;padding:8px 10px;background:#0b0f16;border:1px solid var(--border);border-radius:6px;font:11.5px/1.5 "JetBrains Mono",monospace;color:#c3cbd8;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
+.ev pre{margin:8px 0 2px;padding:8px 10px;background:var(--code);border:1px solid var(--border);border-radius:6px;font:11.5px/1.5 "JetBrains Mono",monospace;color:var(--codetx);white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
 .ev .chev{color:var(--faint);margin-top:3px}.ev .chev svg{width:14px;height:14px;transition:transform .15s}.ev.open .chev svg{transform:rotate(180deg)}
 .quietline{font-size:12px;color:var(--faint);padding:2px 0 4px 2px}
 /* modal */
@@ -188,7 +206,7 @@ tr.click:hover .rowbtn,tr.sel .rowbtn{visibility:visible}
 .alist li:last-child{border-bottom:0}.alist .t{font:11px "JetBrains Mono",monospace;color:var(--faint);padding-top:2px}
 .lesson{display:flex;gap:8px;font-size:13px;line-height:1.5;padding:6px 0}
 .xbtn{background:none;border:0;color:var(--muted);cursor:pointer;padding:4px;border-radius:6px}.xbtn:hover{background:var(--hover);color:var(--text)}
-.logtail{font:11.5px/1.5 "JetBrains Mono",monospace;color:#9aa5b8;background:#0b0f16;border-top:1px solid var(--border);padding:10px 16px;white-space:pre-wrap;max-height:200px;overflow:auto}
+.logtail{font:11.5px/1.5 "JetBrains Mono",monospace;color:var(--logtx);background:var(--code);border-top:1px solid var(--border);padding:10px 16px;white-space:pre-wrap;max-height:200px;overflow:auto}
 </style>
 </head>
 <body>
@@ -200,6 +218,7 @@ tr.click:hover .rowbtn,tr.sel .rowbtn{visibility:visible}
     <div class="crumb">Range Console · <b id="crumbPage">Experiments</b></div>
     <div class="sp"></div>
     <label class="ctl" id="phaseCtl">Phase <select class="select" id="phase"></select></label>
+    <button class="btn themebtn" id="themeBtn" title="Switch light / dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
     <button class="btn primary" id="watchLive" style="display:none"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg>Watch live</button>
   </div>
   <nav class="rail">
@@ -329,6 +348,14 @@ tr.click:hover .rowbtn,tr.sel .rowbtn{visibility:visible}
 const $=s=>document.querySelector(s), BASE='../runs/arena/';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const C={attacker:'#f05252',defender:'#4c8dff',ok:'#2fbf8a',warn:'#f2a93b',ids:'#b57cf6',grid:'#212a38',muted:'#8a95a8'};
+const K={};
+function applyTheme(t,rerender){document.documentElement.dataset.theme=t;try{localStorage.setItem('cs-theme',t);}catch(e){}
+  const g=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  Object.assign(K,{b2:g('--border-2'),s2:g('--surface-2'),tx:g('--text'),mu:g('--muted'),fa:g('--faint'),bd:g('--border'),sh:g('--shell')});
+  C.attacker=g('--attacker');C.defender=g('--defender');C.ok=g('--ok');C.warn=g('--warn');C.ids=g('--ids');C.grid=K.bd;C.muted=K.mu;
+  if(window.Chart){Chart.defaults.color=C.muted;Chart.defaults.borderColor=C.grid;}
+  if(rerender&&typeof render==='function'&&typeof page!=='undefined')try{render();}catch(e){}}
+(function(){let t='dark';try{t=localStorage.getItem('cs-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}catch(e){}applyTheme(t);})();
 const TITLES={experiments:['Experiments','Each experiment is one group of episodes you can compare with the others'],
   overview:['Overview','Defender performance across the episodes of the selected phase'],match:['Replay','One episode, tick by tick'],
   episodes:['Episodes','Every episode of the selected phase'],training:['Training progress','How both agents evolve over the training episodes'],
@@ -533,43 +560,43 @@ function topo(s,t){t=t||{red:[],firewall:{},legit:{ok:0,fail:0},alerts:[]};
   const fw=t.firewall||{},atkB=fw[aip],lgB=fw[s.legit_ip];
   const redAct=t.red.some(r=>r.tool),redOk=t.red.some(r=>r.reached),alerts=t.alerts.reduce((a,b)=>a+b.count,0);
   const atkState=!s.attack?'idle':atkB?(atkB==='block'?'blocked':'rate-limited'):(EP.ticks.slice(0,CUR+1).some(k=>k.red.some(r=>r.tool))?'active':'not started yet');
-  const node=(x,y,w,h,title,sub,status,col)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#19202d" stroke="${col}" stroke-width="1.5"/>
-    <text x="${x+12}" y="${y+21}" fill="#e4e8ef" font-size="12.5" font-weight="600">${title}</text>
-    <text x="${x+12}" y="${y+37}" fill="#8a95a8" font-size="11" font-family="JetBrains Mono, monospace">${sub}</text>
+  const node=(x,y,w,h,title,sub,status,col)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${K.s2}" stroke="${col}" stroke-width="1.5"/>
+    <text x="${x+12}" y="${y+21}" fill="${K.tx}" font-size="12.5" font-weight="600">${title}</text>
+    <text x="${x+12}" y="${y+37}" fill="${K.mu}" font-size="11" font-family="JetBrains Mono, monospace">${sub}</text>
     ${status?`<text x="${x+12}" y="${y+53}" fill="${col}" font-size="10" font-weight="600" letter-spacing=".5">${status.toUpperCase()}</text>`:''}</g>`;
-  const link=(d,col,on,dash)=>`<path d="${d}" fill="none" stroke="${on?col:'#2c3748'}" stroke-width="${on?2.2:1.4}" ${dash?'stroke-dasharray="5 5"':''} marker-end="url(#a-${on?col.slice(1):'off'})"/>`;
-  const zone=(x,y,w,h,l)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="none" stroke="#212a38"/><text x="${x+12}" y="${y+17}" fill="#5c6779" font-size="10" letter-spacing="1">${l}</text>`;
+  const link=(d,col,on,dash)=>`<path d="${d}" fill="none" stroke="${on?col:K.b2}" stroke-width="${on?2.2:1.4}" ${dash?'stroke-dasharray="5 5"':''} marker-end="url(#a-${on?col.slice(1):'off'})"/>`;
+  const zone=(x,y,w,h,l)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="none" stroke="${K.bd}"/><text x="${x+12}" y="${y+17}" fill="${K.fa}" font-size="10" letter-spacing="1">${l}</text>`;
   const rank=ip=>ip===aip?0:ip===s.legit_ip?1:2,rules=Object.entries(fw).sort((x,y)=>rank(x[0])-rank(y[0])),shown=rules.slice(0,3),gh=86+shown.length*14+(rules.length>3?14:0),gy=150-gh/2;
   const used=s.attack?AIP.filter((ip,i)=>i===0||EP.ticks.slice(0,CUR+1).some(k=>k.attacker_ip===ip)):[s.attacker_ip];
   const n=used.length,nh=n<=2?62:n===3?52:40,gap=n>1?Math.max(6,(178-n*nh)/(n-1)):0;
-  const xmark=(x,y)=>`<g transform="translate(${x},${y})"><circle r="9" fill="#0e121a" stroke="${C.defender}" stroke-width="2"/><path d="M-4,-4L4,4M4,-4L-4,4" stroke="${C.defender}" stroke-width="2"/></g>`;
+  const xmark=(x,y)=>`<g transform="translate(${x},${y})"><circle r="9" fill="${K.sh}" stroke="${C.defender}" stroke-width="2"/><path d="M-4,-4L4,4M4,-4L-4,4" stroke="${C.defender}" stroke-width="2"/></g>`;
   const atkNodes=used.map((ip,i)=>{const y=32+i*(nh+gap),cur=ip===aip,rule=fw[ip];
     const status=cur?atkState:rule?(rule==='block'?'blocked':'rate-limited'):'abandoned';
-    const col=cur?(status==='active'?C.attacker:status==='blocked'||status==='rate-limited'?C.defender:'#2c3748'):(rule?C.defender:'#2c3748');
+    const col=cur?(status==='active'?C.attacker:status==='blocked'||status==='rate-limited'?C.defender:K.b2):(rule?C.defender:K.b2);
     const title=cur?(n>1?'Attacker · now':'Attacker'):`Old address ${i+1}`;
-    const box=`<g opacity="${cur?1:.55}"><rect x="24" y="${y}" width="172" height="${nh}" rx="8" fill="#19202d" stroke="${col}" stroke-width="1.5" ${cur?'':'stroke-dasharray="4 3"'}/>
-      <text x="36" y="${y+(nh>=56?21:17)}" fill="#e4e8ef" font-size="12" font-weight="600">${title}</text>
-      <text x="36" y="${y+(nh>=56?37:33)}" fill="#8a95a8" font-size="11" font-family="JetBrains Mono, monospace">${ip}</text>
+    const box=`<g opacity="${cur?1:.55}"><rect x="24" y="${y}" width="172" height="${nh}" rx="8" fill="${K.s2}" stroke="${col}" stroke-width="1.5" ${cur?'':'stroke-dasharray="4 3"'}/>
+      <text x="36" y="${y+(nh>=56?21:17)}" fill="${K.tx}" font-size="12" font-weight="600">${title}</text>
+      <text x="36" y="${y+(nh>=56?37:33)}" fill="${K.mu}" font-size="11" font-family="JetBrains Mono, monospace">${ip}</text>
       <text x="${nh>=56?36:186}" y="${nh>=56?y+53:y+17}" text-anchor="${nh>=56?'start':'end'}" fill="${col}" font-size="10" font-weight="600" letter-spacing=".5">${status.toUpperCase()}</text></g>`;
-    const my=y+nh/2,on=cur&&redAct,lc=cur?(atkB?C.defender:C.attacker):'#2c3748';
+    const my=y+nh/2,on=cur&&redAct,lc=cur?(atkB?C.defender:C.attacker):K.b2;
     const ln=cur?link(`M196,${my} C240,${my} 240,132 276,132`,lc,on,false)
-               :`<path d="M196,${my} C236,${my} 236,132 276,132" fill="none" stroke="#2c3748" stroke-width="1.2" stroke-dasharray="3 4"/>`;
+               :`<path d="M196,${my} C236,${my} 236,132 276,132" fill="none" stroke="${K.b2}" stroke-width="1.2" stroke-dasharray="3 4"/>`;
     const x=(rule&&(!cur||redAct))?xmark(222,my+(132-my)*0.18):'';
     return box+ln+x;}).join('');
-  $('#topo').innerHTML=`<defs>${[C.attacker,C.ok,C.defender,'off'].map(c=>`<marker id="a-${c==='off'?'off':c.slice(1)}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c==='off'?'#2c3748':c}"/></marker>`).join('')}</defs>
+  $('#topo').innerHTML=`<defs>${[C.attacker,C.ok,C.defender,'off'].map(c=>`<marker id="a-${c==='off'?'off':c.slice(1)}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c==='off'?K.b2:c}"/></marker>`).join('')}</defs>
    ${zone(10,8,200,284,'CLIENT NETWORK')}${zone(550,8,200,284,'SERVICES')}
    ${atkNodes}
    ${node(24,222,172,56,'Customer',s.legit_ip,lgB?'blocked by mistake':t.legit.fail?t.legit.fail+' failed requests':'served normally',lgB||t.legit.fail?C.attacker:C.ok)}
-   <g><rect x="278" y="${gy}" width="194" height="${gh}" rx="8" fill="#19202d" stroke="${alerts?C.ids:'#2c3748'}" stroke-width="1.5"/>
-    <text x="290" y="${gy+21}" fill="#e4e8ef" font-size="12.5" font-weight="600">Gateway</text>
-    <text x="290" y="${gy+37}" fill="#8a95a8" font-size="11" font-family="JetBrains Mono, monospace">10.10.x.254</text>
-    <text x="290" y="${gy+56}" fill="#8a95a8" font-size="11">Firewall · ${rules.length} rule${rules.length===1?'':'s'}${(t.waf||[]).length?` · WAF ${t.waf.length} pattern${t.waf.length>1?'s':''}`:''}</text>
-    <text x="290" y="${gy+72}" fill="${alerts?C.ids:'#8a95a8'}" font-size="11">IDS · ${alerts} alert${alerts===1?'':'s'} this tick</text>
+   <g><rect x="278" y="${gy}" width="194" height="${gh}" rx="8" fill="${K.s2}" stroke="${alerts?C.ids:K.b2}" stroke-width="1.5"/>
+    <text x="290" y="${gy+21}" fill="${K.tx}" font-size="12.5" font-weight="600">Gateway</text>
+    <text x="290" y="${gy+37}" fill="${K.mu}" font-size="11" font-family="JetBrains Mono, monospace">10.10.x.254</text>
+    <text x="290" y="${gy+56}" fill="${K.mu}" font-size="11">Firewall · ${rules.length} rule${rules.length===1?'':'s'}${(t.waf||[]).length?` · WAF ${t.waf.length} pattern${t.waf.length>1?'s':''}`:''}</text>
+    <text x="290" y="${gy+72}" fill="${alerts?C.ids:K.mu}" font-size="11">IDS · ${alerts} alert${alerts===1?'':'s'} this tick</text>
     ${shown.map(([ip,k],i)=>`<text x="290" y="${gy+90+i*14}" fill="${ip===s.legit_ip?C.attacker:C.defender}" font-size="10.5" font-family="JetBrains Mono, monospace">${k==='block'?'DROP ':'LIMIT'} ${ip}${ip===aip&&s.attack?'  attacker':AIP.includes(ip)?'  old addr':ip===s.legit_ip?'  customer':'  other'}</text>`).join('')}
-    ${rules.length>3?`<text x="290" y="${gy+90+3*14}" fill="#5c6779" font-size="10.5">+${rules.length-3} more</text>`:''}</g>
-   ${node(564,36,172,62,'Juice Shop','10.10.2.11:3000',redOk?'under attack':'',redOk?C.attacker:'#2c3748')}
-   ${node(564,120,172,62,'Flask app','10.10.2.10:5000','','#2c3748')}
-   ${node(564,206,172,62,'PostgreSQL','10.10.3.10','','#2c3748')}
+    ${rules.length>3?`<text x="290" y="${gy+90+3*14}" fill="${K.fa}" font-size="10.5">+${rules.length-3} more</text>`:''}</g>
+   ${node(564,36,172,62,'Juice Shop','10.10.2.11:3000',redOk?'under attack':'',redOk?C.attacker:K.b2)}
+   ${node(564,120,172,62,'Flask app','10.10.2.10:5000','',K.b2)}
+   ${node(564,206,172,62,'PostgreSQL','10.10.3.10','',K.b2)}
    ${link('M472,132 C520,132 520,67 562,67',C.attacker,redOk,false)}
    ${link('M196,250 C240,250 240,168 276,168',C.ok,t.legit.ok>0,false)}
    ${link('M472,168 C524,168 524,80 562,80',C.ok,t.legit.ok>0,true)}
@@ -585,7 +612,7 @@ const ICON={attacker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
   customer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
   idle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 12h8"/></svg>'};
 const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>';
-const COL={attacker:C.attacker,ids:C.ids,defender:C.defender,incident:C.defender,firewall:C.defender,rule:C.defender,customer:C.warn,idle:'#5c6779'};
+const COL={attacker:C.attacker,ids:C.ids,defender:C.defender,incident:C.defender,firewall:C.defender,rule:C.defender,customer:C.warn,idle:K.fa};
 const CAT={attacker:['Attacker',C.attacker],ids:['IDS alerts',C.ids],defender:['Defender',C.defender],firewall:['Firewall',C.defender],customer:['Customer',C.warn]};
 function buildEvents(s){
   const AIP=atkIPs(EP),who=ip=>AIP.includes(ip)?` <span class="badge red tag">attacker${AIP.indexOf(ip)>0?' · address '+(AIP.indexOf(ip)+1):''}</span>`:ip===s.legit_ip?' <span class="badge amber tag">customer</span>':' <span class="badge gray tag">other address</span>';
@@ -684,6 +711,7 @@ async function rEval(){const get=async p=>{try{return await J(`${run}/${p}/summa
   const by={};(T||[]).forEach(r=>{(by[r.attacker]=by[r.attacker]||[]).push(r);});
   $('#perAttack').innerHTML=Object.keys(by).length?`<table><thead><tr><th>Attack</th><th>Episodes</th><th>Detected</th><th>Contained</th><th>Mean time to contain</th><th>False alarms</th></tr></thead><tbody>${Object.entries(by).map(([k,v])=>{const s=stats(v);return`<tr><td>${esc(atkName(k))}</td><td>${v.length}</td><td>${pct(s.det)}</td><td>${pct(s.con)}</td><td>${s.ttc==null?'–':n1(s.ttc)+' ticks'}</td><td>${n2(s.fp)}</td></tr>`;}).join('')}</tbody></table>`:'<div class="empty">No trained-defender evaluation yet.</div>';}
 
+$('#themeBtn').onclick=()=>applyTheme(document.documentElement.dataset.theme==='light'?'dark':'light',true);
 const [hPage,hEp]=location.hash.slice(1).split('/');
 go(TITLES[hPage]?hPage:'experiments');
 load().then(()=>{if(hEp&&hPage==='episodes')openDrawer(hEp);});setInterval(load,3000);
