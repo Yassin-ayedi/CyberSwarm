@@ -51,6 +51,37 @@ python arena_main.py eval  --run myrun --attackers scripted --episodes 5
 
 More detail on the design: [ARENA.md](ARENA.md).
 
+## Use the fine-tuned models (no retraining)
+
+The trained LoRA adapters are public on Hugging Face: [yAissin/CyberSwarm-adapters](https://huggingface.co/yAissin/CyberSwarm-adapters). `blue` is the defender, `red` the attacker.
+
+On the Linux machine that runs Ollama, once:
+
+```bash
+ollama pull qwen2.5:14b
+git clone https://github.com/ggml-org/llama.cpp ~/llama.cpp
+python3 -m venv ~/ftenv
+~/ftenv/bin/pip install -r ~/llama.cpp/requirements/requirements-convert_lora_to_gguf.txt huggingface_hub
+```
+
+Then, from the `ml/` folder of this repo, download the adapters and build the two Ollama models:
+
+```bash
+~/ftenv/bin/hf download yAissin/CyberSwarm-adapters --local-dir adapters
+for side in blue red; do
+  mkdir -p out_$side && cp -r adapters/$side out_$side/adapter
+  bash merge_serve_adapter.sh out_$side qwen-$side-ft
+done
+```
+
+The script merges each adapter into the base model, because Ollama does not load LoRA files directly. Then test the fine-tuned defender from `orchestrator/`:
+
+```bash
+python arena_main.py eval --run myrun --episodes 5 --untrained --label finetuned --blue-model qwen-blue-ft
+```
+
+`--untrained` means an empty playbook, so only the fine-tuning is measured.
+
 ## Layout
 
 ```
